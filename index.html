@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rishabh Jha</title>
+<meta name="claude:search" content="Personal website and portfolio of Rishabh Jha, a physics student. Visitors drag a glowing black hole to view it from different angles, scroll through an exoplanet crossing its star, move a slider on a spacetime diagram, and browse computational physics and machine learning projects. Dark, space-themed one-page site with a coral accent.">
+<meta name="description" content="Rishabh Jha, physics student at the University of Illinois Urbana-Champaign. Computational projects in astrophysics, relativity and particle physics.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Colors: near-black sky, white text, and the red of glowing hydrogen (H-alpha) */
+:root{color-scheme:dark;--sky:#08090c;--band:#101217;--ink:#f3f4f6;--soft:#aeb2bb;--line:#2a2d35;--star:#ff6450}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:4px}
+.wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:max(16px,5vw)}
+.band{padding-block:clamp(64px,9vw,120px)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+.text{display:grid;gap:22px;align-content:start}
+.soft{color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid currentColor;background:none;color:inherit;font:500 16px "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn{flex:none}@media(max-width:480px){.links{gap:8px}.btn{padding:0 13px}}
+.btn.fill{background:var(--ink);border-color:var(--ink);color:var(--sky)}
+.btn:hover{opacity:.8}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+svg{display:block;width:100%}
+svg text{font:14px "Hanken Grotesk",system-ui,sans-serif;fill:currentColor}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(860px,100svh);display:flex;flex-direction:column;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+nav{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav div{display:flex;gap:clamp(16px,3vw,32px)}
+.intro{position:relative;z-index:1;flex:1;display:flex;align-items:center;padding-block:24px 110px;pointer-events:none}
+.intro .text{width:min(460px,42%)}.intro a{pointer-events:auto}
+h1{font-size:clamp(44px,6vw,76px)}
+.intro p{font-size:19px}.about{display:grid;gap:12px;margin-top:14px}.about h2{font-size:26px}.intro .about p{font-size:17px}
+.hint{position:absolute;z-index:1;left:0;right:0;bottom:22px;pointer-events:none}
+.hint .wrap{display:flex;align-items:center;gap:16px}
+.hint p{font-size:15px;max-width:40ch;color:var(--soft)}.hint button{pointer-events:auto;min-height:44px;font-size:15px;padding:0 16px}
+@media(max-width:860px){
+ .hero{min-height:0}.intro{padding-block:28px 0}.intro .text{width:100%}
+ .hero canvas{position:relative;height:360px;display:block}.hint{position:relative;bottom:auto;padding-block:8px 28px}
+}
+</style>
+<header class="hero">
+  <nav class="wrap"><a href="#top">Rishabh Jha</a><div><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+  <div class="intro wrap" id="top"><div class="text">
+    <h1>Rishabh Jha</h1>
+    <p>I’m a physics student at the University of Illinois Urbana-Champaign. I write code to explore astrophysics, relativity and particle physics.</p>
+    <div class="links"><a class="btn fill" href="#projects">See projects</a><a class="btn" href="#contact">Contact</a></div>
+    <div class="about" id="about"><h2>About</h2>
+    <p>I’m a sophomore and James Scholar with minors in quantum information science and computer science. I expect to graduate in 2029 and plan to go to graduate school.</p>
+    <p class="soft">I keep coming back to dark matter, general relativity, and using machine learning to do physics. I mostly work in Python with NumPy, PyTorch, scikit-learn and Streamlit.</p></div>
+  </div></div>
+  <canvas id="sky" role="img" aria-label="Simulated black hole: a dark circle wrapped by a glowing red disk of gas, with the far side of the disk bent up and over the top by gravity"></canvas>
+  <div class="hint"><div class="wrap"><button class="btn" id="play" type="button">Pause</button><p>A simulated black hole. Its gravity bends light from the back of the disk into view. Drag to tilt it.</p></div></div>
+</header>
+
+<main>
+<section id="research" style="background:var(--band)"><div class="band wrap two" style="align-items:start">
+  <h2>Research</h2>
+  <p style="font-size:19px">I joined Prof. Lu Chen’s condensed matter group at Illinois in August 2026. I’m preparing to grow single crystals of a layered superconductor, starting by reproducing a published recipe so we can check our setup against a known result.</p>
+</div></section>
+
+<style>
+.phead{display:grid;gap:18px;padding-top:clamp(72px,10vw,136px)}.phead h2{font-size:clamp(44px,7vw,84px)}.phead p{font-size:19px}
+.two h3{font-size:clamp(28px,3.6vw,40px)}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:10px 28px;justify-content:start;margin:0;font-variant-numeric:tabular-nums}
+.facts span{color:var(--soft);font-size:15px}.facts b{font-weight:600;font-size:clamp(16px,1.6vw,20px);white-space:nowrap}
+@media(max-width:480px){.facts{gap:8px 18px}.facts b{font-size:16px;white-space:nowrap}}
+figure{margin:0}figcaption{margin-top:14px;font-size:15px;color:var(--soft)}
+</style>
+<header class="wrap phead" id="projects"><h2>My projects</h2><p class="soft">Things I’ve built to understand physics better, from real telescope data to simulated particle collisions.</p></header>
+<style>
+/* Scroll scene. Wide: text and sky both stay pinned while you scroll. Narrow: text scrolls by, then the sky pins. */
+.scene{position:relative}.scene canvas{display:block;width:100%;height:100svh;pointer-events:none}
+.scene .text{gap:18px;padding-block:40px 24px}.scene .cap{font-size:15px}
+.dock{--h:150px;position:sticky;z-index:2;top:calc(100svh - var(--h));height:var(--h);margin-top:calc(-1*var(--h));padding:0 max(16px,5vw) 24px;display:grid;align-content:end;gap:10px}
+.stage{display:contents}.scene canvas{position:sticky;top:0}.scene::after{content:"";display:block;height:95svh}
+@media(min-width:861px) and (min-height:680px){
+ .scene{height:220vh}.scene::after{content:none}
+ .stage{display:block;position:sticky;top:0;height:100vh;overflow:hidden}
+ .scene canvas{position:absolute;inset:0;height:100%}
+ .dock{position:absolute;top:auto;bottom:0;left:50%;right:3%;margin:0;padding:0 0 28px}
+ .scene .wrap{position:relative;z-index:1;height:100%;align-content:center}.scene .text{padding-block:0}
+}
+@media(prefers-reduced-motion:reduce){.scene{height:auto}.scene::after{content:none}}
+</style>
+<section class="scene" id="planet"><div class="stage"><div class="wrap two">
+  <div class="text">
+    <h3>Finding planets in NASA telescope data</h3>
+    <p>Type in a star’s name and this pipeline downloads its brightness history from NASA’s TESS telescope, searches for a repeating dip, and measures the orbit of whatever is causing it.</p>
+    <p class="soft">I tested it on two stars with known planets. Normalizing each 27-day block of data before joining them kept brightness offsets from hiding the dip.</p>
+    <div class="facts"><span>Star</span><span>Orbit I found</span><span>Published</span><b>WASP-17</b><b>3.7355 days</b><b>3.7354 days</b><b>HAT-P-7</b><b>2.2047 days</b><b>2.2047 days</b></div>
+    <div class="links"><a class="btn fill" href="https://exoplanet-transit-finder.streamlit.app/">Try the app</a><a class="btn" href="https://github.com/rishabhjha2905-crypto/exoplanet-pipeline">Code</a></div>
+    <p class="soft cap">Keep scrolling. The curve is WASP-17’s real brightness with every orbit stacked together, redrawn from my notebook. The star and planet are an illustration.</p>
+  </div>
+</div><i class="mark"></i>
+<canvas role="img" aria-label="Flying through space to the star WASP-17. As you scroll, its planet crosses in front and the star’s measured brightness dips by about 1.6 percent, then recovers."></canvas>
+</div></section>
+
+<style>
+.red{background:var(--star);color:#140504}
+.red .btn.fill{background:#140504;border-color:#140504;color:#fff}.red :focus-visible{outline-color:#140504}
+.read{display:flex;flex-wrap:wrap;gap:8px 36px}.read div{display:grid}.read b{font-size:32px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+label{display:grid;gap:4px;font-weight:500}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(#140504,#140504) center/100% 3px no-repeat;cursor:pointer}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#140504}
+input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#140504}
+#mink{max-width:520px;margin-inline:auto}
+</style>
+<section class="red"><div class="band wrap two">
+  <div class="text">
+    <h3>Special relativity you can drag</h3>
+    <p>Two people moving past each other disagree about time, distance, and even which events happen at once. I built an interactive spacetime diagram that shows why.</p>
+    <label for="beta">Speed, as a fraction of light speed<input id="beta" type="range" min="0" max="0.95" step="0.01" value="0.5"></label>
+    <div class="read"><div><b id="v">0.50</b>speed, v/c</div><div><b id="g">1.155</b>Lorentz factor, γ</div></div>
+    <div class="links"><a class="btn fill" href="https://rishabhjha2905-crypto.github.io/relativity-visualizer/">Open the full version</a><a class="btn" href="https://github.com/rishabhjha2905-crypto/relativity-visualizer">Code</a></div>
+  </div>
+  <svg id="mink" viewBox="-230 -230 460 460" role="img" aria-label="Spacetime diagram: the moving observer’s axes tilt toward the light line as speed increases"></svg>
+</div></section>
+
+<style>
+#higgs .dock{--h:260px}
+.bars{display:grid;gap:9px}.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 16px;font-size:15px;line-height:1.35}
+.bars i{grid-column:1/-1;height:6px;background:var(--line);display:block}.bars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--soft);transform-origin:left;transform:scaleX(var(--grow,1))}
+.bars div:first-child i::before{background:var(--star)}
+</style>
+<section class="scene" id="higgs"><div class="stage"><div class="wrap two">
+  <div class="text">
+    <h3>Picking Higgs bosons out of the noise</h3>
+    <p>Higgs events are buried in ordinary particle collisions. I trained machine learning models on 250,000 simulated events from CERN’s ATLAS challenge to tell them apart.</p>
+    <p>The best model was right 84.07% of the time on 50,000 events it hadn’t seen. Always guessing “background” would score 66%.</p>
+    <p class="soft">The most useful clue turned out to be the estimated mass of the Higgs candidate, which is what a physicist would look at too.</p>
+    <div class="links"><a class="btn" href="https://github.com/rishabhjha2905-crypto/higgs-classifier">Code</a></div>
+    <p class="soft cap">The collision is an illustration. The bars show the top five of 30 measurements, read from my notebook’s chart for the gradient boosting model.</p>
+  </div>
+</div><i class="mark"></i>
+  <canvas role="img" aria-label="Two protons collide and spray out particle tracks. The background tracks fade until two narrow sprays, the Higgs candidate, are left."></canvas>
+  <div class="dock"><b>What the model relied on most</b><div class="bars" id="bars"></div></div>
+</div></section>
+
+<style>
+.more{background:var(--band)}.more ul{list-style:none;margin:40px 0 0;padding:0}
+.more li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:6px 32px;align-items:baseline;padding-block:22px;border-top:1px solid var(--line)}
+.more h3{font-size:22px}.more li a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){.more li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="more band"><div class="wrap"><h2>More projects</h2><ul>
+<li><h3>N-body gravity simulator</h3><p class="soft">Two to six bodies pulling on each other in 3D, using fourth-order Runge-Kutta integration.</p><a href="https://github.com/rishabhjha2905-crypto/nbody-simulator">Code</a></li>
+<li><h3>Star, galaxy or quasar?</h3><p class="soft">A random forest that sorts 100,000 Sloan Digital Sky Survey objects with about 98% accuracy.</p><a href="https://github.com/rishabhjha2905-crypto/sdss-star-classifier">Code</a></li>
+<li><h3>Planet orbit simulator</h3><p class="soft">Set a star’s mass and watch its planets orbit, or get swallowed. Runs in plain JavaScript.</p><a href="https://github.com/rishabhjha2905-crypto/gravity-simulator">Code</a></li>
+<li><h3>Handwritten digit reader</h3><p class="soft">Draw a digit and a neural network reads it. 99.24% accurate on the MNIST test set.</p><a href="https://mnist-neural-net-mnist-digit-classifier.streamlit.app/">Try it</a></li>
+</ul></div></section>
+</main>
+
+
+<style>
+footer{background:var(--star);color:#140504}footer .btn.fill{background:#140504;border-color:#140504;color:#fff}
+footer .text{justify-items:start}footer :focus-visible{outline-color:#140504}
+footer .mail{font-size:clamp(22px,4vw,36px);font-weight:600}
+</style>
+<footer id="contact"><div class="band wrap text"><h2>Get in touch</h2>
+<a class="mail" href="mailto:rj30@illinois.edu">rj30@illinois.edu</a>
+<div class="links"><a class="btn fill" href="https://github.com/rishabhjha2905-crypto">GitHub</a><a class="btn" href="https://www.linkedin.com/in/rishabh-jha-693052286/">LinkedIn</a><a class="btn" href="Rishabh_Jha_Resume.pdf">CV</a></div></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id), css=getComputedStyle(document.documentElement);
+const STAR='#ff6450', TAU=Math.PI*2;
+
+let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* ---------- Hero: a black hole, traced one light ray per pixel ----------
+   Units: the event horizon has radius 1. Rays follow the Schwarzschild photon path,
+   acceleration = -1.5 h^2 x / r^5. The disk starts at r = 3, the innermost stable orbit. */
+{
+const cv=$('sky'),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;uniform vec2 size,mid;uniform float unit,tilt,spin,time;
+const float D=22.,IN=3.,OUT=7.6;
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+  mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+vec3 stars(vec3 d){vec3 c=vec3(0);for(int k=0;k<2;k++){float s=k==0?38.:71.;vec3 q=d*s,i=floor(q);float h=hash(i+float(k)*9.);
+ if(h>.93){vec3 o=vec3(hash(i+3.),hash(i+5.),hash(i+7.))*.5+.25;float l=length(fract(q)-o);c+=smoothstep(.13,.0,l)*(h-.92)*12.*mix(vec3(1),vec3(1,.78,.72),hash(i+11.));}}return c*.8;}
+float gas(float r,float a,float t){float b=a-t*2.6*pow(r,-1.5);                 // inner gas orbits faster
+ vec3 q=vec3(cos(b)*2.2,sin(b)*2.2,r*2.6);return .55*noise(q)+.3*noise(q*vec3(2.1,2.1,2.7))+.15*noise(q*vec3(4.,4.,6.));}
+vec4 disk(vec3 x,vec3 d){float r=length(x.xz);if(r<IN||r>OUT)return vec4(0);float a=atan(x.z,x.x)+spin;
+ float P=14.,t1=mod(time,P),t2=mod(time+P*.5,P),w=abs(t1/P*2.-1.);float n=mix(gas(r,a,t1),gas(r,a+2.,t2),w);
+ float edge=smoothstep(IN,IN+.35,r)*smoothstep(OUT,OUT-2.8,r),v=sqrt(.5/(r-1.));
+ vec3 dir=vec3(-x.z,0,x.x)/r;float g=sqrt(1.-1.5/r)*sqrt(1.-v*v)/(1.+v*dot(dir,d))/sqrt(1.-v*v)*1.25; // brighter where gas moves toward you
+ float heat=pow(IN/r,1.1)*pow(g,1.5);float dens=smoothstep(.22,.78,n);
+ vec3 c=mix(vec3(.42,.03,.04),vec3(1.,.30,.22),smoothstep(.12,.5,heat));c=mix(c,vec3(1.,.86,.74),smoothstep(.55,1.35,heat));
+ return vec4(c*(.35+1.35*dens)*(.4+1.25*heat),edge*(.35+.65*dens));}
+void main(){vec2 uv=(gl_FragCoord.xy-mid)/unit/D;float ct=cos(tilt),st=sin(tilt);
+ vec3 ro=vec3(0,st,-ct)*D,fw=vec3(0,-st,ct),up=vec3(0,ct,st),d=normalize(fw+uv.x*vec3(1,0,0)+uv.y*up),x=ro,col=vec3(0);
+ float roll=.16;vec2 u2=mat2(cos(roll),-sin(roll),sin(roll),cos(roll))*uv;d=normalize(fw+u2.x*vec3(1,0,0)+u2.y*up);
+ float light=1.;vec3 hv=cross(x,d);float h2=dot(hv,hv),b=sqrt(h2);bool gone=false;
+ if(b>10.){d=normalize(d-normalize(x-dot(x,d)*d)*2./b);}
+ else{x+=d*(D-13.);hv=cross(x,d);h2=dot(hv,hv);
+  for(int i=0;i<150;i++){float r=length(x);if(r<1.02){gone=true;break;}if(r>14.&&dot(x,d)>0.)break;
+   float s=clamp((r-.9)*.11,.03,.6);vec3 a=-1.5*h2*x/pow(r,5.),v=d+a*s*.5,nx=x+v*s;float nr=length(nx);vec3 nd=v-.75*h2*nx/pow(nr,5.)*s;
+   if(x.y*nx.y<0.){float k=x.y/(x.y-nx.y);vec4 c=disk(mix(x,nx,k),normalize(d));col+=light*c.a*c.rgb;light*=1.-c.a;if(light<.02)break;}
+   x=nx;d=nd;}}
+ float calm=mid.x>size.x*.6?mix(.2,1.,smoothstep(.36,.52,gl_FragCoord.x/size.x)):1.; // fewer distractions behind the text
+ if(!gone)col+=light*calm*stars(normalize(d));
+ col=col/(1.+.28*col);gl_FragColor=vec4(vec3(.031,.035,.047)+col,1.);}`;
+let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,seen=true,drag=null,tilt=.2,spin=0,time=3,last=0,budget=innerWidth>860?620000:260000,slow=0,W,H,k,U={};
+const btn=$('play'),lab=()=>btn.textContent=playing?'Pause':'Play';lab();btn.addEventListener('click',()=>{playing=!playing;lab()});
+if(gl){
+  const pr=gl.createProgram();for(const[t,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const q=gl.createShader(t);gl.shaderSource(q,src);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(q));gl.attachShader(pr,q)}
+  gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(gl.getAttribLocation(pr,'p'));gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),2,gl.FLOAT,false,0,0);
+  for(const n of['size','mid','unit','tilt','spin','time'])U[n]=gl.getUniformLocation(pr,n);
+}
+function draw(){
+  if(!gl)return;const wide=innerWidth>860,half=wide?Math.min(W*.255,H*.5):Math.min(W*.47,250);
+  gl.uniform2f(U.size,cv.width,cv.height);gl.uniform2f(U.mid,(wide?W*.725:W/2)*k,(wide?H*.53:H*.5)*k);
+  gl.uniform1f(U.unit,half*k/8);gl.uniform1f(U.tilt,tilt);gl.uniform1f(U.spin,spin);gl.uniform1f(U.time,time);gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function build(){const b=cv.getBoundingClientRect();W=b.width;H=b.height;k=Math.min(devicePixelRatio||1,2,Math.sqrt(budget/(W*H)));cv.width=Math.round(W*k);cv.height=Math.round(H*k);gl?.viewport(0,0,cv.width,cv.height);draw()}
+function tick(t){
+  const dt=t-last;last=t;
+  if(playing&&seen){time+=Math.min(dt,60)*.0011;draw();
+    slow=dt>34&&dt<400?slow+1:Math.max(0,slow-1);if(slow>25&&budget>90000){budget*=.65;slow=0;build()}}   // fewer pixels on slower devices
+  requestAnimationFrame(tick);
+}
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];
+  if(e.pointerType==='touch')tilt+=dx*.006;else{tilt+=dy*.005;spin+=dx*.005}tilt=Math.max(.03,Math.min(1.5,tilt));draw()});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>drag=null);
+const ro=new ResizeObserver(build);ro.observe(cv);const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(cv);
+build();requestAnimationFrame(tick);
+}
+
+/* ---------- WASP-17 light curve, read off the notebook figure ---------- */
+const T=[[-.3,1.0003],[-.28,1.0004],[-.205,1.0004],[-.17,1.0002],[-.131,1.0002],[-.093,.9985],[-.056,.9853],[-.018,.9836],[.018,.9837],[.056,.9859],[.093,.9988],[.131,1.0002],[.168,1.0003],[.28,1.0001],[.3,1.0002]];
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),pinned=matchMedia('(min-width:861px) and (min-height:680px)');
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v),part=(p,a,b)=>ease(clamp((p-a)/(b-a)));
+const EDGE=.15, CONTACT=.0915, kp=.123, bp=.25;             // days shown each side, half the transit, planet size, path offset
+seed=11; const far=Array.from({length:420},()=>{const a=rnd()*TAU,q=.03+rnd()*.5;return[Math.cos(a)*q,Math.sin(a)*q,rnd(),rnd()]});
+let f,fw,fh;
+const level=t=>{for(let i=1;i<T.length;i++)if(t<=T[i][0]){const[a,b]=T[i-1],[c,d]=T[i];return b+(d-b)*(t-a)/(c-a)}return 1};
+
+// Runs one scroll scene: draw(p) is called with p from 0 (just pinned) to 1 (about to release)
+function scene(id,paint){
+  const sec=$(id),mark=sec.querySelector('.mark'),c=sec.querySelector('canvas'),ctx=c.getContext('2d');let w,h,now=0,near=false;
+  const goal=()=>{if(calm.matches)return 1;const b=sec.getBoundingClientRect();if(pinned.matches)return clamp(-b.top/(b.height-innerHeight));
+    const m=mark.getBoundingClientRect().top;return clamp((.35*h-m)/(b.bottom-m-h*.8))};
+  const draw=()=>{f=ctx;fw=w;fh=h;paint(now)};
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2),b=c.getBoundingClientRect();w=b.width;h=b.height;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0);now=goal();draw()};
+  const glide=()=>{if(!near)return;const d=goal()-now;if(Math.abs(d)>.0004){now+=d*.16;draw()}requestAnimationFrame(glide)};
+  const io=new IntersectionObserver(e=>{const was=near;near=e[0].isIntersecting;if(near&&!was)requestAnimationFrame(glide)},{rootMargin:'20%'});io.observe(sec);
+  const ro=new ResizeObserver(size);ro.observe(c);size();return draw;
+}
+const font=(w,z)=>f.font=`${w} ${z}px "Hanken Grotesk",system-ui,sans-serif`;
+// Fade the picture out behind the strip of numbers at the bottom
+function floor(rgb,h){const g=f.createLinearGradient(0,fh-h-50,0,fh-h+20);g.addColorStop(0,`rgba(${rgb},0)`);g.addColorStop(1,`rgba(${rgb},.96)`);f.fillStyle=g;f.fillRect(0,fh-h-50,fw,h+50)}
+// Keep the background quiet behind the text column on wide screens
+function quiet(rgb){if(!pinned.matches)return;const g=f.createLinearGradient(fw*.3,0,fw*.56,0);g.addColorStop(0,`rgba(${rgb},.93)`);g.addColorStop(1,`rgba(${rgb},0)`);f.fillStyle=g;f.fillRect(0,0,fw*.56,fh)}
+function fly(p){
+  const wide=pinned.matches,half=wide?fw*.235:fw/2-16,x=wide?fw*.735:fw/2,y=fh*.35;
+  const path=Math.sqrt((1+kp)**2-bp*bp)/CONTACT,Rmax=Math.min(half/(path*EDGE),fh*.23),zoom=part(p,0,.34),R=2+(Rmax-2)*zoom**2.2;
+  f.clearRect(0,0,fw,fh);
+  // stars streaming past
+  const cam=1.5*(1-(1-p)**2),reach=Math.max(fw,fh)*.32;
+  for(const[a,b,z0,m]of far){
+    const z=((z0-cam)%1+1)%1+.04,sx=x+a*reach/z,sy=y+b*reach/z;if(sx<0||sx>fw||sy<0||sy>fh)continue;
+    f.globalAlpha=Math.min(1,(1.04-z)*4)*(.3+.6*m);f.fillStyle=m>.85?'#ffc9bd':'#fff';
+    f.beginPath();f.arc(sx,sy,Math.min(2.4,.35+.22/z),0,TAU);f.fill();
+  }
+  f.globalAlpha=1;
+  // the star, dimmer toward its edge
+  let g=f.createRadialGradient(x,y,R*.9,x,y,R*2.3+8);g.addColorStop(0,'rgba(255,232,200,.5)');g.addColorStop(.25,'rgba(255,214,170,.16)');g.addColorStop(1,'rgba(255,214,170,0)');
+  f.fillStyle=g;f.beginPath();f.arc(x,y,R*2.3+8,0,TAU);f.fill();
+  g=f.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'#fffdf7');g.addColorStop(.6,'#fff0d8');g.addColorStop(.9,'#f2cfa3');g.addColorStop(1,'#c9966a');
+  f.fillStyle=g;f.beginPath();f.arc(x,y,R,0,TAU);f.fill();
+  // the planet
+  const t=calm.matches?0:-EDGE+2*EDGE*clamp((p-.36)/.52),px=x+t*path*R,py=y+bp*R,show=part(p,.3,.38);
+  f.globalAlpha=show;f.fillStyle='#08090c';f.beginPath();f.arc(px,py,kp*R,0,TAU);f.fill();
+  const dir=Math.atan2(y-py,x-px);f.strokeStyle='rgba(255,222,186,.75)';f.lineWidth=1.5;
+  if(Math.hypot(px-x,py-y)>R){f.beginPath();f.arc(px,py,kp*R,dir-1.2,dir+1.2);f.stroke()}
+  // measured brightness
+  const top=y+Rmax+fh*.085,h=Math.min(150,fh*.18),X=v=>x+v*path*Rmax,Y=v=>top+(1.0005-v)/.0175*h,L=X(-EDGE),E=X(EDGE);
+  f.font='500 14px "Hanken Grotesk",system-ui,sans-serif';f.strokeStyle='#343842';f.lineWidth=1;f.fillStyle='#aeb2bb';
+  for(const v of[1,.99]){f.beginPath();f.moveTo(L,Y(v));f.lineTo(E,Y(v));f.stroke()}
+  f.textAlign='left';f.fillText('100% brightness',L,Y(1)-10);f.fillText('99%',L,Y(.99)-8);
+  f.textAlign='center';for(const[v,n]of[[-.125,'−3 h'],[0,'Mid-transit'],[.125,'+3 h']])f.fillText(n,X(v),top+h+26);
+  const end=calm.matches?EDGE:t;f.strokeStyle=STAR;f.lineWidth=3;f.lineJoin='round';f.beginPath();
+  for(let v=-EDGE;v<end;v+=.002)f.lineTo(X(v),Y(level(v)));f.lineTo(X(end),Y(level(end)));f.stroke();
+  f.strokeStyle='rgba(255,255,255,.35)';f.lineWidth=1;f.setLineDash([3,5]);f.beginPath();f.moveTo(px,py+kp*R+6);f.lineTo(px,Y(level(t))-9);f.stroke();f.setLineDash([]);
+  f.fillStyle='#fff';f.beginPath();f.arc(X(t),Y(level(t)),5.5,0,TAU);f.fill();
+  f.globalAlpha=part(p,.86,.94);f.fillStyle='#f3f4f6';f.font='600 17px "Hanken Grotesk",system-ui,sans-serif';f.fillText('It repeats every 3.7355 days. That’s a planet.',x,top+h+60,fw-28);
+  f.globalAlpha=1-part(p,.86,.94);f.fillText('WASP-17',x,y-R-18);f.globalAlpha=1;
+}
+scene('planet',fly);
+
+/* ---------- Spacetime diagram ---------- */
+function mink(){
+  const b=+$('beta').value,g=1/Math.sqrt(1-b*b),L=205,u=52*g;   // u: one tick on the moving axes
+  $('v').textContent=b.toFixed(2);$('g').textContent=g.toFixed(3);
+  const ln=(x1,y1,x2,y2,a='')=>`<line x1="${x1}" y1="${-y1}" x2="${x2}" y2="${-y2}" ${a}/>`;
+  let s=`<g stroke="#140504">`+ln(-L,0,L,0,'stroke-opacity=".5"')+ln(0,-L,0,L,'stroke-opacity=".5"')+ln(-L,-L,L,L,'stroke-dasharray="4 7"')+ln(L,-L,-L,L,'stroke-dasharray="4 7"')+`</g><g stroke="#fff" stroke-width="3.5">`;
+  s+=ln(-L,-L*b,L,L*b)+ln(-L*b,-L,L*b,L)+'</g><g stroke="#fff" stroke-width="1.3" stroke-opacity=".75">';
+  for(let n=-3;n<=3;n++){if(!n)continue;                          // lines of "same time" for the moving observer
+    const c=n*52/g; let a=-L,z=L; if(b>0){const p=(-L-c)/b,q=(L-c)/b;a=Math.max(a,p);z=Math.min(z,q)} if(a<z&&Math.abs(c)<=L)s+=ln(a,b*a+c,z,b*z+c)}
+  s+='</g><g fill="#fff">';
+  for(let n=-3;n<=3;n++)if(n&&Math.abs(n)*u<=L)s+=`<circle cx="${n*u}" cy="${-n*u*b}" r="5"/><circle cx="${n*u*b}" cy="${-n*u}" r="5"/>`;
+  s+=`</g><g style="color:#140504;font-weight:500"><text x="-8" y="-212" text-anchor="end">time</text><text x="212" y="20" text-anchor="end">space</text><text x="-${L-4}" y="-${L+6}">light</text></g>`;
+  $('mink').innerHTML=s;
+}
+$('beta').addEventListener('input',mink);mink();
+
+/* ---------- Higgs: collision, spray of tracks, then the noise fades ---------- */
+seed=23;const tracks=Array.from({length:120},()=>({a:rnd()*TAU,c:(rnd()-.5)*2.6,l:.45+rnd()*1.25,o:.35+rnd()*.65}));
+const TAUS=[.62,3.5],sig=TAUS.flatMap(a=>[-.09,-.035,.03,.085].map((d,i)=>({a:a+d,c:d*1.5,l:1.12+.09*(i%3),o:1})));
+scene('higgs',p=>{
+  const wide=pinned.matches,low=260,x=wide?fw*.735:fw/2,y=(fh-low)*.5+24,R=Math.min(wide?fw*.2:fw/2-62,(fh-low)*.38);
+  const hit=.16,grow=part(p,hit,.5),fade=part(p,.52,.86),turn=p*.5;
+  f.clearRect(0,0,fw,fh);f.lineCap='round';
+  f.lineWidth=1;for(const[k,o]of[[.22,.5],[.42,.42],[.66,.36],[1,.6],[1.5,.22],[2.1,.16],[2.9,.1]]){f.strokeStyle=`rgba(174,178,187,${o})`;f.beginPath();f.arc(x,y,R*k,0,TAU);f.stroke()}
+  f.strokeStyle='rgba(174,178,187,.28)';for(let i=0;i<72;i++){const a=i/72*TAU+turn;f.beginPath();f.moveTo(x+R*1.01*Math.cos(a),y+R*1.01*Math.sin(a));f.lineTo(x+R*1.07*Math.cos(a),y+R*1.07*Math.sin(a));f.stroke()}
+  const track=(t,color,alpha,w)=>{                          // charged particles curve in the detector's magnet
+    if(grow<=0||alpha<=0)return;f.globalAlpha=alpha*t.o;f.strokeStyle=color;f.lineWidth=w;f.beginPath();let qx=x,qy=y,a=t.a;f.moveTo(qx,qy);
+    const n=26,st=t.l*R*grow/n;for(let i=0;i<n;i++){qx+=st*Math.cos(a);qy+=st*Math.sin(a);a+=t.c*grow/n;f.lineTo(qx,qy)}f.stroke();
+  };
+  for(const t of tracks)track({...t,l:t.l*1.5},'#aeb2bb',.6*(1-.93*fade),1.2);
+  for(const t of sig)track(t,fade>.02?STAR:'#aeb2bb',.6+.4*fade,1.2+1.8*fade);
+  f.globalAlpha=fade;f.fillStyle=STAR;                      // energy left in the detector wall
+  for(const a of TAUS)for(let i=-3;i<=3;i++){const h=R*(.3-.07*Math.abs(i))*fade,b=a+i*.055;f.strokeStyle=STAR;f.lineCap='butt';f.lineWidth=R*.045;f.beginPath();f.moveTo(x+R*1.12*Math.cos(b),y+R*1.12*Math.sin(b));f.lineTo(x+(R*1.12+h)*Math.cos(b),y+(R*1.12+h)*Math.sin(b));f.stroke()}
+  f.globalAlpha=1;
+  if(p<hit){const d=(1-p/hit)*(wide?fw*.25:fw*.46)+5;for(const s of[-1,1]){const g=f.createLinearGradient(x+s*d,0,x+s*(d+90),0);g.addColorStop(0,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');f.strokeStyle=g;f.lineWidth=3;f.beginPath();f.moveTo(x+s*d,y);f.lineTo(x+s*(d+90),y);f.stroke();f.fillStyle='#fff';f.beginPath();f.arc(x+s*d,y,6,0,TAU);f.fill()}}
+  const flash=p<hit?0:1-part(p,hit,hit+.2);if(flash>0){const g=f.createRadialGradient(x,y,0,x,y,R*1.1);g.addColorStop(0,`rgba(255,255,255,${flash})`);g.addColorStop(.25,`rgba(255,190,175,${flash*.5})`);g.addColorStop(1,'rgba(255,100,80,0)');f.fillStyle=g;f.fillRect(x-R*1.1,y-R*1.1,R*2.2,R*2.2)}
+  quiet('8,9,12');floor('8,9,12',240);
+  const say=p<hit?'Two protons, head on':fade<.5?'Mostly background':'A Higgs candidate: two taus';
+  font(600,17);f.textAlign='center';const w=f.measureText(say).width+32,ty=Math.max(26,y-R*1.12-26);
+  f.fillStyle='#f3f4f6';f.beginPath();f.roundRect(x-w/2,ty-18,w,36,18);f.fill();f.fillStyle='#08090c';f.fillText(say,x,ty+6);
+  $('bars').style.setProperty('--grow',calm.matches?1:.02+.98*part(p,.45,.9));
+});
+
+/* ---------- Higgs feature importances, read off the notebook figure ---------- */
+$('bars').innerHTML=[['Estimated Higgs candidate mass',.34],['Transverse mass of the lepton and missing energy',.30],['Visible mass of the tau and lepton',.10],['Tau transverse momentum',.06],['Direction of the missing energy',.05]]
+ .map(([n,v])=>`<div><span>${n}</span><b>${v.toFixed(2)}</b><i style="--w:${v/.34*100}%"></i></div>`).join('');
+}
+</script>
+</body>
+</html>
