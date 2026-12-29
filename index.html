@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rishabh Jha</title>
-<meta name="claude:search" content="Personal website and portfolio of Rishabh Jha, a physics student. Visitors drag a glowing black hole to view it from different angles, scroll through an exoplanet crossing its star, move a slider on a spacetime diagram, and browse computational physics and machine learning projects. Dark, space-themed one-page site with a coral accent.">
-<meta name="description" content="Rishabh Jha, physics student at the University of Illinois Urbana-Champaign. Computational projects in astrophysics, relativity and particle physics.">
+<meta name="claude:search" content="Personal website and portfolio of Rishabh Jha, a physics student. Visitors drag a glowing black hole to view it from different angles, scroll through an exoplanet crossing its star, move a slider on a spacetime diagram, pull a hydrogen molecule apart, and browse computational physics and machine learning projects. Dark, space-themed one-page site with a coral accent.">
+<meta name="description" content="Rishabh Jha, physics student at the University of Illinois Urbana-Champaign. Computational projects in astrophysics, relativity, quantum computing and particle physics.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style>
 /* Colors: near-black sky, white text, and the red of glowing hydrogen (H-alpha) */
@@ -59,7 +59,7 @@ h1{font-size:clamp(44px,6vw,76px)}
   <nav class="wrap"><a href="#top">Rishabh Jha</a><div><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
   <div class="intro wrap" id="top"><div class="text">
     <h1>Rishabh Jha</h1>
-    <p>I’m a physics student at the University of Illinois Urbana-Champaign. I write code to explore astrophysics, relativity and particle physics.</p>
+    <p>I’m a physics student at the University of Illinois Urbana-Champaign. I write code to explore astrophysics, relativity, quantum computing and particle physics.</p>
     <div class="links"><a class="btn fill" href="#projects">See projects</a><a class="btn" href="#contact">Contact</a></div>
     <div class="about" id="about"><h2>About</h2>
     <p>I’m a sophomore and James Scholar with minors in quantum information science and computer science. I expect to graduate in 2029 and plan to go to graduate school.</p>
@@ -151,6 +151,25 @@ input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;backgr
 </div><i class="mark"></i>
   <canvas role="img" aria-label="Two protons collide and spray out particle tracks. The background tracks fade until two narrow sprays, the Higgs candidate, are left."></canvas>
   <div class="dock"><b>What the model relied on most</b><div class="bars" id="bars"></div></div>
+</div></section>
+
+<style>
+.lite{background:#f3f4f6;color:#08090c}.lite .soft,.lite figcaption{color:#4b4f58}
+.lite .btn.fill{background:#08090c;border-color:#08090c;color:#fff}.lite :focus-visible{outline-color:#08090c}
+#cloud{display:block;width:100%;aspect-ratio:5/2}#h2curve{margin-top:8px}
+</style>
+<section class="lite"><div class="band wrap two">
+  <div class="text">
+    <h3>A quantum algorithm for the hydrogen molecule</h3>
+    <p>I built a two-qubit simulator from scratch and used it to run VQE, an algorithm that searches for a molecule’s lowest energy. It puts the bond length of H₂ at about 0.74&nbsp;Å, matching the measured value.</p>
+    <p class="soft">Pull the atoms apart and the simple answer goes badly wrong. The energy only comes out right when the two qubits are entangled.</p>
+    <label for="gap">Distance between the atoms<input id="gap" type="range" min="0.3" max="2.5" step="0.01" value="1.5"></label>
+    <div class="read"><div><b id="gapv">1.50 Å</b>apart</div><div><b id="en">−0.998</b>energy, Hartree</div></div>
+    <div class="links"><a class="btn fill" href="https://github.com/rishabhjha2905-crypto/h2-vqe">Code</a></div>
+  </div>
+  <figure><canvas id="cloud" role="img" aria-label="Electron cloud of two hydrogen atoms, which splits into two separate clouds as they move apart"></canvas>
+  <svg id="h2curve" height="300" role="img" aria-label="Energy against distance. The entangled curve has its minimum near 0.74 angstrom and levels off, while the curve without entanglement keeps rising."></svg>
+  <figcaption>Top: where the electrons are likely to be. Bottom: the energy, using the same two-level model as my notebook. All the qubits are simulated.</figcaption></figure>
 </div></section>
 
 <style>
@@ -356,6 +375,42 @@ scene('higgs',p=>{
 /* ---------- Higgs feature importances, read off the notebook figure ---------- */
 $('bars').innerHTML=[['Estimated Higgs candidate mass',.34],['Transverse mass of the lepton and missing energy',.30],['Visible mass of the tau and lepton',.10],['Tau transverse momentum',.06],['Direction of the missing energy',.05]]
  .map(([n,v])=>`<div><span>${n}</span><b>${v.toFixed(2)}</b><i style="--w:${v/.34*100}%"></i></div>`).join('');
+
+/* ---------- H2: the VQE energy curve ----------
+   Each row: distance, c0, c1, c2, c3, proton repulsion (PySCF, STO-3G), as in the h2-vqe notebook */
+const HT=[[.3,-.75374,.80865,.01329,.16082,1.76392],[.4,-.86258,.68882,.01291,.16452,1.32294],[.5,-.94771,.58308,.01252,.16887,1.05835],[.6,-1.00713,.49401,.01206,.17373,.88196],[.7,-1.04391,.42046,.01151,.179,.75597],[.8,-1.06321,.35996,.01081,.18463,.66147],[.9,-1.07028,.30979,.00997,.19057,.58797],[1,-1.06924,.26753,.00901,.19679,.52918],[1.2,-1.05267,.20019,.00696,.20979,.44098],[1.5,-1.00964,.1291,.00419,.22954,.35278],[1.8,-.96028,.08241,.00226,.24802,.29399],[2.1,-.91357,.05186,.00112,.26429,.25199],[2.5,-.86072,.02713,.00038,.28221,.21167]];
+function hrow(R){                                          // smooth values between the rows
+  let i=HT.findIndex(q=>q[0]>=R);i=clamp((i-2)/(HT.length-4))*(HT.length-4);const P=HT.slice(i,i+4),o=[0,0,0,0,0,0];
+  P.forEach((p,a)=>{let w=1;P.forEach((q,b)=>{if(a!==b)w*=(R-q[0])/(p[0]-q[0])});p.forEach((v,k)=>o[k]+=w*v)});return o;
+}
+const hE=(t,q)=>q[1]+q[3]+q[5]-2*q[2]*Math.cos(t)+q[4]*Math.sin(t),hBest=q=>-Math.atan2(q[4],2*q[2]);
+const cloud=$('cloud'),cc=cloud.getContext('2d'),hc=$('h2curve'),tiny=document.createElement('canvas');tiny.width=250;tiny.height=100;const tc=tiny.getContext('2d');
+let gap=1.5,ang=hBest(hrow(1.5));
+function molecule(){
+  const w=250,h=100,img=tc.createImageData(w,h),Z=1.24/.529177,S=(x=>Math.exp(-x)*(1+x+x*x/3))(Z*gap),up=Math.sin(ang/2)**2,U=2.05;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){                 // density from the low and high levels, weighted by the angle
+    const x=(i-w/2)/(h/2)*U/1.05,y=(j-h/2)/(h/2)*U/1.05,a=Math.exp(-Z*Math.hypot(x-gap/2,y)),b=Math.exp(-Z*Math.hypot(x+gap/2,y));
+    const d=(1-up)*(a+b)**2/(1+S)+up*(a-b)**2/(1-S),v=1-Math.exp(-3.2*d),k=(j*w+i)*4;
+    img.data[k]=255-35*v;img.data[k+1]=100-60*v;img.data[k+2]=80-50*v;img.data[k+3]=255*Math.pow(v,.75);
+  }
+  tc.putImageData(img,0,0);const D=Math.min(devicePixelRatio||1,2),W=cloud.clientWidth,H=cloud.clientHeight;
+  cloud.width=W*D;cloud.height=H*D;cc.setTransform(D,0,0,D,0,0);cc.imageSmoothingQuality='high';cc.drawImage(tiny,0,0,W,H);
+  cc.fillStyle='#08090c';for(const s of[-1,1]){cc.beginPath();cc.arc(W/2+s*gap/2*1.05/U*H/2,H/2,4,0,TAU);cc.fill()}
+}
+const RS=Array.from({length:89},(_,i)=>.3+i*.025),HB=RS.map(v=>{const q=hrow(v);return hE(hBest(q),q)}),H0=RS.map(v=>hE(0,hrow(v)));
+function curve(){
+  const w=hc.clientWidth,h=300,l=50,X=v=>l+(v-.3)/2.2*(w-l-12),Y=e=>12+(-.55-e)/.63*(h-66),q=hrow(gap),e=hE(ang,q),pts=a=>a.map((v,i)=>X(RS[i]).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+  hc.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  hc.innerHTML=[-.6,-.8,-1].map(v=>`<line x1="${l}" x2="${w-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d5d8de"/><text x="${l-10}" y="${Y(v)+5}" text-anchor="end" fill-opacity=".7">${v.toFixed(1).replace('-','−')}</text>`).join('')
+   +[.5,1,1.5,2,2.5].map(v=>`<text x="${X(v)}" y="${h-30}" text-anchor="${v===2.5?'end':'middle'}" fill-opacity=".7">${v} Å</text>`).join('')+`<text x="${(l+w-12)/2}" y="${h-6}" text-anchor="middle" fill-opacity=".7">Distance between the atoms</text>
+   <polyline points="${pts(H0)}" fill="none" stroke="#6b707b" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${pts(HB)}" fill="none" stroke="#e0452f" stroke-width="3.5" stroke-linejoin="round"/>
+   <text x="${w-14}" y="${Y(-.71)-22}" text-anchor="end">Not entangled</text><text x="${w-14}" y="${Y(-.936)+26}" text-anchor="end">Entangled</text>
+   <circle cx="${X(gap)}" cy="${Y(e)}" r="8" fill="#08090c" stroke="#f3f4f6" stroke-width="2.5"/>`;
+  $('gapv').textContent=gap.toFixed(2)+' Å';$('en').textContent=e.toFixed(3).replace('-','−');
+}
+const h2=()=>{molecule();curve()};
+$('gap').addEventListener('input',e=>{gap=+e.target.value;ang=hBest(hrow(gap));h2()});
+const ro5=new ResizeObserver(h2);ro5.observe(hc);h2();
 }
 </script>
 </body>
